@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediWaste Guide – Safe Medical Waste Disposal</title>
+  <meta name="description" content="Learn how to safely dispose of household medical waste. Protect your health and environment." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230F6E56'/><text y='22' x='6' font-size='18'>♻</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a class="nav-brand" href="#" data-page="home" aria-label="MediWaste Guide home">
+        <span class="nav-logo">♻</span>
+        <span>MediWaste<strong>Guide</strong></span>
+      </a>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+        <li><a href="#" class="nav-link" data-page="dispose">Dispose</a></li>
+        <li><a href="#" class="nav-link" data-page="locations">Locations</a></li>
+        <li><a href="#" class="nav-link" data-page="sdgs">SDGs</a></li>
+        <li><a href="#" class="nav-link" data-page="myths">Myths</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE CONTAINER ===== -->
+  <main id="appRoot">
+
+    <!-- ── PAGE: HOME ── -->
+    <div class="page" id="page-home">
+      <header class="hero">
+        <div id="particles" aria-hidden="true"></div>
+        <div class="container">
+          <div class="hero-badge">🌍 SDG 3 · SDG 6 · SDG 13</div>
+          <h1>MediWaste<span class="accent">Guide</span></h1>
+          <p class="hero-sub">Every year, improper household medical waste contaminates <strong>millions of litres</strong> of water and soil across India. Disposing safely takes 30 seconds — and starts here.</p>
+          <div class="hero-ctas">
+            <a href="#" class="btn-primary" data-page="dispose">Find Disposal Method →</a>
+            <a href="#" class="btn-ghost" data-page="sdgs">Why it matters</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="container stats-row">
+            <div class="stat-card">
+              <span class="stat-num" data-target="50" data-suffix="B+">50B+</span>
+              <span class="stat-label">tablets flushed annually (India)</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" data-target="70" data-suffix="%">70%</span>
+              <span class="stat-label">of water bodies affected by pharma pollution</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" data-target="3" data-suffix=" SDGs">3 SDGs</span>
+              <span class="stat-label">addressed by correct disposal</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Quick nav cards -->
+      <section class="section home-nav-section">
+        <div class="container">
+          <p class="section-eyebrow reveal">What would you like to do?</p>
+          <h2 class="section-title reveal">Navigate the guide</h2>
+          <div class="home-nav-grid reveal-group">
+            <button class="home-nav-card" data-page="dispose">
+              <span class="hnc-icon">🗑️</span>
+              <h3>Dispose Safely</h3>
+              <p>Select your waste type and get step-by-step disposal instructions.</p>
+              <span class="hnc-arrow">→</span>
+            </button>
+            <button class="home-nav-card" data-page="locations">
+              <span class="hnc-icon">📍</span>
+              <h3>Find Drop-off Points</h3>
+              <p>Locate certified collection centres in Bengaluru near you.</p>
+              <span class="hnc-arrow">→</span>
+            </button>
+            <button class="home-nav-card" data-page="sdgs">
+              <span class="hnc-icon">🌍</span>
+              <h3>SDG Impact</h3>
+              <p>Understand how disposal connects to global sustainability goals.</p>
+              <span class="hnc-arrow">→</span>
+            </button>
+            <button class="home-nav-card" data-page="myths">
+              <span class="hnc-icon">🔍</span>
+              <h3>Bust the Myths</h3>
+              <p>Debunk the most dangerous misconceptions about medical waste.</p>
+              <span class="hnc-arrow">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ── PAGE: DISPOSE ── -->
+    <div class="page hidden" id="page-dispose">
+      <div class="page-hero page-hero--green">
+        <div class="container">
+          <p class="page-eyebrow">Step-by-step guide</p>
+          <h1 class="page-title">Safe Disposal</h1>
+          <p class="page-subtitle">Select your waste type to see exactly how to dispose of it safely — and why it matters.</p>
+        </div>
+      </div>
+      <section class="section">
+        <div class="container">
+          <p class="section-eyebrow reveal">Step 1 — Select waste type</p>
+          <h2 class="section-title reveal">What are you disposing?</h2>
+          <div class="category-grid reveal-group" id="categoryGrid"></div>
+        </div>
+      </section>
+      <section id="detail" class="section detail-section hidden" aria-live="polite">
+        <div class="container">
+          <div class="detail-card" id="detailCard"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ── PAGE: LOCATIONS ── -->
+    <div class="page hidden" id="page-locations">
+      <div class="page-hero page-hero--blue">
+        <div class="container">
+          <p class="page-eyebrow">Bengaluru collection network</p>
+          <h1 class="page-title">Drop-off Locations</h1>
+          <p class="page-subtitle">These certified facilities accept household medical waste free of charge. Bring waste sealed in a zip-lock bag labelled "Medical Waste".</p>
+        </div>
+      </div>
+      <section class="section">
+        <div class="container">
+          <div class="loc-filter-row reveal">
+            <span class="loc-filter-label">Filter by type:</span>
+            <div class="loc-filters" id="locFilters"></div>
+          </div>
+          <div class="locations-grid" id="locationsGrid"></div>
+          <p class="locations-note reveal">💡 Can't travel? Many of these accept waste via BBMP waste-picker handoff. Call ahead to confirm.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ── PAGE: SDGs ── -->
+    <div class="page hidden" id="page-sdgs">
+      <div class="page-hero page-hero--dark">
+        <div class="container">
+          <p class="page-eyebrow">Global alignment</p>
+          <h1 class="page-title">Sustainable Development Goals</h1>
+          <p class="page-subtitle">Correct medical waste disposal directly advances three of the UN's 17 SDGs — here's how.</p>
+        </div>
+      </div>
+      <section class="section">
+        <div class="container">
+          <div class="sdg-grid reveal-group">
+            <div class="sdg-card-full sdg-3">
+              <div class="sdg-card-header">
+                <span class="sdg-big-icon">🏥</span>
+                <div>
+                  <div class="sdg-num-large">SDG 3</div>
+                  <div class="sdg-name-large">Good Health &amp; Well-being</div>
+                </div>
+              </div>
+              <p>Improperly discarded sharps cause accidental needle-stick injuries that transmit Hepatitis B, C, and HIV. Loose medicines scavenged from bins cause accidental poisonings — especially in children. And pharmaceutical residues in water drive antimicrobial resistance (AMR), one of WHO's top 10 global health threats.</p>
+              <div class="sdg-facts">
+                <div class="sdg-fact">1,200+ needle-stick injuries/year in Bengaluru alone</div>
+                <div class="sdg-fact">AMR could kill 10M people/year by 2050 (WHO)</div>
+              </div>
+            </div>
+            <div class="sdg-card-full sdg-6">
+              <div class="sdg-card-header">
+                <span class="sdg-big-icon">💧</span>
+                <div>
+                  <div class="sdg-num-large">SDG 6</div>
+                  <div class="sdg-name-large">Clean Water &amp; Sanitation</div>
+                </div>
+              </div>
+              <p>India's sewage treatment plants are not designed to filter pharmaceutical compounds. Medicines flushed or poured down drains pass straight into rivers and groundwater. Studies have detected antibiotics, hormones, and heavy metals in 70% of sampled Indian water bodies — including sources used for drinking water.</p>
+              <div class="sdg-facts">
+                <div class="sdg-fact">Pharma detected in 70% of Indian water bodies (CPCB 2022)</div>
+                <div class="sdg-fact">Hormones cause feminisation of aquatic species</div>
+              </div>
+            </div>
+            <div class="sdg-card-full sdg-13">
+              <div class="sdg-card-header">
+                <span class="sdg-big-icon">🌱</span>
+                <div>
+                  <div class="sdg-num-large">SDG 13</div>
+                  <div class="sdg-name-large">Climate Action</div>
+                </div>
+              </div>
+              <p>Burning medical waste in open pits or household fires releases dioxins, furans, and mercury — potent greenhouse gases and persistent pollutants. MDI inhalers release HFC propellants with a global warming potential up to 3,920× that of CO₂. Proper disposal routes waste to regulated, scrubbed incineration facilities.</p>
+              <div class="sdg-facts">
+                <div class="sdg-fact">1 unused MDI inhaler = emissions of driving 180 km</div>
+                <div class="sdg-fact">Open medical waste burning releases dioxins into soil</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ── PAGE: MYTHS ── -->
+    <div class="page hidden" id="page-myths">
+      <div class="page-hero page-hero--amber">
+        <div class="container">
+          <p class="page-eyebrow">Awareness</p>
+          <h1 class="page-title">Common Myths, Busted</h1>
+          <p class="page-subtitle">Dangerous misconceptions about medical waste disposal — and the facts that debunk them.</p>
+        </div>
+      </div>
+      <section class="section">
+        <div class="container">
+          <div class="myths-grid reveal-group">
+            <div class="myth-card">
+              <div class="myth-label wrong">✗ Myth</div>
+              <p>"Flushing medicines is safe — water treatment removes them."</p>
+              <div class="myth-label right">✓ Fact</div>
+              <p>India's sewage treatment plants are <strong>not designed</strong> to remove pharmaceutical compounds. They pass through directly into rivers and groundwater.</p>
+            </div>
+            <div class="myth-card">
+              <div class="myth-label wrong">✗ Myth</div>
+              <p>"Throwing sharps in regular trash is fine if I recap them."</p>
+              <div class="myth-label right">✓ Fact</div>
+              <p>Recapped needles still puncture plastic bags. Waste collectors suffer thousands of needle-stick injuries annually across India.</p>
+            </div>
+            <div class="myth-card">
+              <div class="myth-label wrong">✗ Myth</div>
+              <p>"Expired medicines are harmless — they just stop working."</p>
+              <div class="myth-label right">✓ Fact</div>
+              <p>Some drugs degrade into toxic compounds. Tetracycline, for example, becomes nephrotoxic past expiry and can cause kidney damage.</p>
+            </div>
+            <div class="myth-card">
+              <div class="myth-label wrong">✗ Myth</div>
+              <p>"Burning old medicines at home destroys them safely."</p>
+              <div class="myth-label right">✓ Fact</div>
+              <p>Household burning of medicines releases toxic dioxins and furans. Only regulated, high-temperature incineration with scrubbers is safe.</p>
+            </div>
+            <div class="myth-card">
+              <div class="myth-label wrong">✗ Myth</div>
+              <p>"Empty inhalers can go in the regular recycling bin."</p>
+              <div class="myth-label right">✓ Fact</div>
+              <p>Pressurised inhalers contain residual HFC propellants. They must go to authorised e-waste or pharmacy take-back — never mixed recycling or fire.</p>
+            </div>
+            <div class="myth-card">
+              <div class="myth-label wrong">✗ Myth</div>
+              <p>"Only hospitals generate medical waste. Home waste is fine."</p>
+              <div class="myth-label right">✓ Fact</div>
+              <p>India has 77M+ diabetics managing home injections. Household sharps and medicines constitute a significant and largely untracked waste stream.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>MediWaste Guide</strong>
+        <span>A civic technology project for safer India</span>
+      </div>
+      <div class="footer-links">
+        <span>References: CPCB Guidelines 2019 · WHO Healthcare Waste · BBMP SWM</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
